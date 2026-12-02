@@ -27,3 +27,13 @@ def add_note(text: str, base_dir: Path | None = None) -> str:
     digest = note_hash(text)
     (directory / digest).write_text(text, encoding="utf-8")
     return digest
+
+
+def delete_note(digest: str, base_dir: Path | None = None) -> None:
+    """Löscht die Notiz mit dem gegebenen Hash. Wirft FileNotFoundError, wenn sie nicht existiert."""
+    if not digest or any(sep in digest for sep in ("/", "\\", "..")):
+        raise ValueError(f"Ungültiger Hash: {digest!r}")
+    path = notes_dir(base_dir) / digest
+    if not path.is_file():
+        raise FileNotFoundError(f"Keine Notiz mit dem Hash {digest} gefunden.")
+    path.unlink()
