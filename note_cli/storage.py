@@ -27,3 +27,15 @@ def add_note(text: str, base_dir: Path | None = None) -> str:
     digest = note_hash(text)
     (directory / digest).write_text(text, encoding="utf-8")
     return digest
+
+
+def list_notes(base_dir: Path | None = None) -> list[tuple[str, str]]:
+    """Liefert alle gespeicherten Notizen als Liste von (hash, text), sortiert nach Hash."""
+    directory = notes_dir(base_dir)
+    if not directory.is_dir():
+        return []
+    return [
+        (path.name, path.read_text(encoding="utf-8"))
+        for path in sorted(directory.iterdir())
+        if path.is_file()
+    ]
