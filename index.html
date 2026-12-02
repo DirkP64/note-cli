@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>note-cli</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+    code, pre { background: #f4f4f4; border-radius: 4px; }
+    code { padding: 0.1rem 0.3rem; }
+    pre { padding: 0.8rem; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>note-cli</h1>
+  <p>Ein kleines Kommandozeilentool zum Speichern, Auflisten und Löschen von Notizen.</p>
+
+  <h2>Befehle</h2>
+  <ul>
+    <li><code>note add &lt;text&gt;</code> – speichert eine Notiz unter <code>.notes/db/&lt;hash&gt;</code></li>
+    <li><code>note list</code> – listet alle Notizen mit ihrem Hash auf</li>
+    <li><code>note delete &lt;hash&gt;</code> – löscht die Notiz mit dem Hash</li>
+  </ul>
+
+  <h2>Beispiel</h2>
+  <pre>note add "Einkaufsliste: Milch, Brot"
+note list
+note delete 3f2a9c1b7d4e</pre>
+
+  <p><a href="https://github.com/">Quellcode auf GitHub</a></p>
+</body>
+</html>
