@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "note-cli"
+version = "0.1.0"
+description = "Kleines CLI-Tool zum Speichern, Auflisten und Löschen von Notizen."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+
+[project.scripts]
+note = "note_cli.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["note_cli*"]
