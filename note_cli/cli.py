@@ -2,7 +2,9 @@ import argparse
 import sys
 
 from note_cli import __version__
+
 from note_cli.storage import add_note, delete_note
+from note_cli.storage import add_note, list_notes
 
 
 def build_parser() -> argparse.ArgumentParser:
