@@ -29,13 +29,11 @@ def add_note(text: str, base_dir: Path | None = None) -> str:
     return digest
 
 
-def list_notes(base_dir: Path | None = None) -> list[tuple[str, str]]:
-    """Liefert alle gespeicherten Notizen als Liste von (hash, text), sortiert nach Hash."""
-    directory = notes_dir(base_dir)
-    if not directory.is_dir():
-        return []
-    return [
-        (path.name, path.read_text(encoding="utf-8"))
-        for path in sorted(directory.iterdir())
-        if path.is_file()
-    ]
+def delete_note(digest: str, base_dir: Path | None = None) -> None:
+    """Löscht die Notiz mit dem gegebenen Hash. Wirft FileNotFoundError, wenn sie nicht existiert."""
+    if not digest or any(sep in digest for sep in ("/", "\\", "..")):
+        raise ValueError(f"Ungültiger Hash: {digest!r}")
+    path = notes_dir(base_dir) / digest
+    if not path.is_file():
+        raise FileNotFoundError(f"Keine Notiz mit dem Hash {digest} gefunden.")
+    path.unlink()
